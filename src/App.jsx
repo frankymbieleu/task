@@ -17,6 +17,13 @@ function App() {
     }));
   }
 
+  function handleDeleteProject() {
+    setProjectsState((prevState) => ({
+      ...prevState,
+      projects: prevState.projects.filter((item) => item.id !== prevState.selectedProjectId),
+      selectedProjectId: undefined,
+    }));
+  }
   function handleStartAddProject() {
     setProjectsState((prevState) => ({
       ...prevState,
@@ -48,7 +55,7 @@ function App() {
     (item) => item.id === projectState.selectedProjectId
   );
 
-  let content = <SelectedProject project={selectedProject} />;
+  let content = <SelectedProject project={selectedProject} onDelete={handleDeleteProject} />;
   if (projectState.selectedProjectId === null) {
     content = (
       <NewProject
