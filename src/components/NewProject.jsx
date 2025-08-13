@@ -1,7 +1,10 @@
 import { useRef } from "react";
 
 import Input from "./Input.jsx";
-export default function NewProject({onAddProject}) {
+import Modal from "./Modal.jsx";
+export default function NewProject({onAddProject,onCancel}) {
+const modalRef = useRef();
+
   const title = useRef();
   const description = useRef();
   const dueDate = useRef();
@@ -12,8 +15,8 @@ export default function NewProject({onAddProject}) {
       description: description.current.value,
       dueDate: dueDate.current.value,
     };
-    if (!projectData.title || !projectData.description || !projectData.dueDate) {
-      alert("Please fill in all fields.");
+    if (projectData.title.trim()==="" ||  projectData.description.trim()==="" ||  projectData.dueDate.trim()==="") {
+      modalRef.current.open();
       return; 
     }
 
@@ -24,10 +27,19 @@ export default function NewProject({onAddProject}) {
   }
 
   return (
+    <>
+    <Modal ref={modalRef} buttonCaption="Close">
+    
+            <h2 className="text-xl font-bold text-stone-700 my-4">
+        Invalid Input 
+      </h2>
+      <p className="text-stone-600 mb-4">Oops... looks like you forgot to enter a value</p>
+      <p className="text-stone-600 mb-4">Please make sure you provide a valid value for every input field</p>
+    </Modal>
     <div className="w-[35rem] mt-16">
       <menu className="flex justify-end items-center gap-4 my-4">
         <li>
-          <button className="text-stone-800 hover:text-stone-950">
+          <button onClick={onCancel} className="text-stone-800 hover:text-stone-950">
             Cancel
           </button>
         </li>
@@ -46,5 +58,6 @@ export default function NewProject({onAddProject}) {
         <Input type="date" ref={dueDate} label="Due Date" />
       </div>
     </div>
+    </>
   );
 }
