@@ -14,9 +14,24 @@ function App() {
       selectedProjectId: null,
     }));
   }
+function handleAddProject(projectData) {
+    setProjectsState(prevState => {
+      const newProject={
+        ...projectData,
+        id: Math.random().toString(36).substr(2, 9),  
+      }
+     return{
+       ...prevState,
+      projects: [...prevState.projects, newProject],
+      selectedProjectId: projectData.id,
+     }
+    });
+  } 
+
+
   let content;
   if (projectState.selectedProjectId === null) {
-    content = <NewProject  />;
+    content = <NewProject onAddProject={handleAddProject}  />;
   } else if (projectState.selectedProjectId=== undefined) {
     content = <NoProjectSelected onStartAddProject={handleStartAddProject} />;
   }  
