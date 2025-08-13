@@ -23,7 +23,7 @@ function handleAddProject(projectData) {
      return{
        ...prevState,
       projects: [...prevState.projects, newProject],
-      selectedProjectId: projectData.id,
+      selectedProjectId: newProject.id,
      }
     });
   } 
@@ -34,10 +34,12 @@ function handleAddProject(projectData) {
     content = <NewProject onAddProject={handleAddProject}  />;
   } else if (projectState.selectedProjectId=== undefined) {
     content = <NoProjectSelected onStartAddProject={handleStartAddProject} />;
-  }  
+  }  else {
+ content = <h2>{projectState.selectedProjectId}</h2>;
+  }
   return (
     <main className="h-screen my-8 flex gap-8">
-      <ProjectsSidebar onStartAddProject={handleStartAddProject} />
+      <ProjectsSidebar onStartAddProject={handleStartAddProject} projects={projectState.projects}/>
       {content}
     </main>
   );
